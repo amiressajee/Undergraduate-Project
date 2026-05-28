@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+{% block title %}Add Medical Record{% endblock %}
+
+{% block content %}
+<div class="dashboard-container">
+    <div class="page-header">
+        <div>
+            <h1>Add Medical Record</h1>
+            <p class="text-muted">Adding record for: <strong>{{ patient.full_name }}</strong>
+                ({{ patient.patient_id }})</p>
+        </div>
+        <a href="{{ url_for('hospital.appointments') }}" class="btn btn-outline">&#8592; Back</a>
+    </div>
+
+    <div class="form-card">
+        <form method="POST" class="record-form">
+            {% if appointment_id %}
+            <input type="hidden" name="appointment_id" value="{{ appointment_id }}">
+            {% endif %}
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="record_type">Record Type *</label>
+                    <select id="record_type" name="record_type" class="form-control" required>
+                        <option value="">-- Select type --</option>
+                        {% for rt in record_types %}
+                        <option value="{{ rt }}">{{ rt.replace('_', ' ').title() }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="record_date">Date *</label>
+                    <input type="date" id="record_date" name="record_date" class="form-control" required
+                           value="{{ today }}">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="title">Title *</label>
+                <input type="text" id="title" name="title" class="form-control" required
+                       placeholder="e.g. Hypertension Diagnosis, Blood Test Results...">
+            </div>
+
+            <div class="form-group">
+                <label for="description">Description *</label>
+                <textarea id="description" name="description" class="form-control" rows="4" required
+                          placeholder="Describe findings, treatment, medication, etc."></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="sensitive_details">
+                    Sensitive Details
+                    <span class="help-text">(Optional — encrypted with AES-256 in the database)</span>
+                </label>
+                <textarea id="sensitive_details" name="sensitive_details" class="form-control" rows="3"
+                          placeholder="Confidential details to be encrypted (lab values, genetic info, etc.)"></textarea>
+                <div class="encryption-note">
+                    <span class="lock-icon">&#128274;</span>
+                    This field is encrypted using AES-256 before storage
+                </div>
+            </div>
+
+            {% if appointments %}
+            <div class="form-group">
+                <label for="appointment_id_select">Link to Appointment (optional)</label>
+                <select id="appointment_id_select" name="appointment_id" class="form-control">
+                    <option value="">-- Not linked to appointment --</option>
+                    {% for a in appointments %}
+                    <option value="{{ a.id }}" {% if appointment_id and appointment_id|int == a.id %}selected{% endif %}>
+                        {{ a.appointment_date.strftime('%d %b %Y') }} at {{ a.appointment_time.strftime('%H:%M') }}
+                    </option>
+                    {% endfor %}
+                </select>
+            </div>
+            {% endif %}
+
+            <div class="form-group">
+                <label class="checkbox-label">
+                    <input type="checkbox" name="is_sensitive">
+                    <span>Mark this record as sensitive (requires elevated access level to view)</span>
+                </label>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary btn-lg">
+                    &#128203; Add to Patient Passport
+                </button>
+                <a href="{{ url_for('hospital.appointments') }}" class="btn btn-outline btn-lg">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+{% block scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const dateInput = document.getElementById('record_date');
+    if (dateInput && !dateInput.value) {
+        dateInput.value = new Date().toISOString().split('T')[0];
+    }
+});
+</script>
+{% endblock %}
+{% endblock %}

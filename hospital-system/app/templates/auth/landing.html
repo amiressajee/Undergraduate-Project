@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediConnect - Hospital Booking & Patient Passport</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="landing-body">
+
+<nav class="landing-nav">
+    <div class="navbar-brand">
+        <div class="brand-icon">&#9829;</div>
+        <span>MediConnect</span>
+    </div>
+    <div>
+        <a href="{{ url_for('auth.login') }}" class="btn btn-outline">Login</a>
+        <a href="{{ url_for('auth.register') }}" class="btn btn-primary">Register</a>
+    </div>
+</nav>
+
+<section class="hero">
+    <div class="hero-content">
+        <div class="hero-badge">Healthcare Innovation</div>
+        <h1>Your Health Records,<br><span class="gradient-text">Everywhere You Go</span></h1>
+        <p>MediConnect brings hospitals together with a secure Patient Passport system. Book appointments, manage your medical records, and share your health history with any hospital — you are always in control.</p>
+        <div class="hero-buttons">
+            <a href="{{ url_for('auth.register') }}" class="btn btn-primary btn-lg">Get Started Free</a>
+            <a href="{{ url_for('auth.login') }}" class="btn btn-outline btn-lg">Sign In</a>
+        </div>
+        <div class="hero-stats">
+            <div class="stat"><strong>3</strong><span>Partner Hospitals</span></div>
+            <div class="stat"><strong>AES-256</strong><span>Encryption</span></div>
+            <div class="stat"><strong>100%</strong><span>Patient Control</span></div>
+        </div>
+    </div>
+    <div class="hero-visual">
+        <div class="passport-card">
+            <div class="passport-card-header">
+                <span>&#128210;</span>
+                <strong>Patient Passport</strong>
+                <span class="badge-secure">Secure</span>
+            </div>
+            <div class="passport-card-id">PP-A7B2X9K1</div>
+            <div class="passport-card-name">John A. Smith</div>
+            <div class="passport-card-info">
+                <div><small>Blood Type</small><strong>A+</strong></div>
+                <div><small>Age</small><strong>34</strong></div>
+                <div><small>Records</small><strong>12</strong></div>
+            </div>
+            <div class="passport-card-hospitals">
+                <small>Shared with</small>
+                <div class="hospital-chips">
+                    <span class="chip">City General</span>
+                    <span class="chip">St. Mary</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="features">
+    <div class="container">
+        <h2 class="section-title">Everything you need in one place</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon blue">&#128197;</div>
+                <h3>Smart Booking</h3>
+                <p>Book appointments with any doctor at any partner hospital. See real-time availability and get instant confirmation.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon green">&#128210;</div>
+                <h3>Patient Passport</h3>
+                <p>Your complete medical history in one secure digital passport. Share specific records with hospitals you choose.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon purple">&#128274;</div>
+                <h3>AES Encryption</h3>
+                <p>All sensitive medical data is encrypted using AES-256 — military-grade security for your health information.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon orange">&#128100;</div>
+                <h3>You Are in Control</h3>
+                <p>Decide exactly which hospitals can see your records, what level of access they have, and revoke access anytime.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon red">&#128203;</div>
+                <h3>Full Audit Trail</h3>
+                <p>See a complete log of every time a hospital accesses your passport — full transparency at all times.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon teal">&#127968;</div>
+                <h3>Multi-Hospital</h3>
+                <p>Works across multiple hospitals seamlessly. Doctors can look up your records using your unique Passport ID.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="how-it-works">
+    <div class="container">
+        <h2 class="section-title">How it works</h2>
+        <div class="steps">
+            <div class="step">
+                <div class="step-number">1</div>
+                <h3>Register as a Patient</h3>
+                <p>Create your account and receive a unique Patient Passport ID instantly.</p>
+            </div>
+            <div class="step-arrow">&#8594;</div>
+            <div class="step">
+                <div class="step-number">2</div>
+                <h3>Book an Appointment</h3>
+                <p>Choose a hospital, select a doctor, and pick your preferred date and time.</p>
+            </div>
+            <div class="step-arrow">&#8594;</div>
+            <div class="step">
+                <div class="step-number">3</div>
+                <h3>Build Your Passport</h3>
+                <p>Doctors add medical records to your passport after each visit.</p>
+            </div>
+            <div class="step-arrow">&#8594;</div>
+            <div class="step">
+                <div class="step-number">4</div>
+                <h3>Share Securely</h3>
+                <p>Grant any hospital access to your passport — you decide the level and duration.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer class="footer">
+    <div class="container">
+        <div class="footer-brand">
+            <div class="brand-icon">&#9829;</div>
+            <strong>MediConnect</strong>
+        </div>
+        <p>Enhancing Healthcare Connectivity through a Multi-Hospital Record System</p>
+        <p class="footer-note">BSc Computing / BEng Software Engineering Undergraduate Project — Amir Sajjad Essajee</p>
+    </div>
+</footer>
+
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

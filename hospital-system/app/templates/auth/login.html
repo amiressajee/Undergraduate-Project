@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Login{% endblock %}
+{% block body_class %}auth-body{% endblock %}
+
+{% block content %}
+<div class="auth-container">
+    <div class="auth-card">
+        <div class="auth-header">
+            <div class="brand-icon large">&#9829;</div>
+            <h1>Welcome Back</h1>
+            <p>Sign in to your MediConnect account</p>
+        </div>
+
+        <form method="POST" class="auth-form">
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" name="email" class="form-control"
+                       placeholder="your@email.com" required autocomplete="email">
+            </div>
+            <div class="form-group">
+                <label for="password">Password</label>
+                <div class="input-with-toggle">
+                    <input type="password" id="password" name="password" class="form-control"
+                           placeholder="Enter your password" required autocomplete="current-password">
+                    <button type="button" class="toggle-password" onclick="togglePassword('password')">&#128065;</button>
+                </div>
+            </div>
+            <div class="form-group-inline">
+                <label class="checkbox-label">
+                    <input type="checkbox" name="remember">
+                    <span>Remember me</span>
+                </label>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block">Sign In</button>
+        </form>
+
+        <div class="auth-footer">
+            <p>Don't have an account? <a href="{{ url_for('auth.register') }}">Register here</a></p>
+        </div>
+
+        <div class="demo-credentials">
+            <p><strong>Demo Accounts:</strong></p>
+            <p>Admin: admin@hospital.com / Admin@123</p>
+            <p>Register as patient or doctor to test features</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

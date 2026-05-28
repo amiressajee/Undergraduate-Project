@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+{% block title %}Book Appointment{% endblock %}
+
+{% block content %}
+<div class="dashboard-container">
+    <div class="page-header">
+        <div>
+            <h1>Book an Appointment</h1>
+            <p class="text-muted">Find a doctor and schedule your visit</p>
+        </div>
+    </div>
+
+    <div class="booking-container">
+        <div class="booking-step-header">
+            <div class="step-indicator {% if not selected_hospital %}active{% else %}done{% endif %}">
+                <span>1</span> Choose Hospital
+            </div>
+            <div class="step-line"></div>
+            <div class="step-indicator {% if selected_hospital and not request.form.get('doctor_id') %}active{% endif %}">
+                <span>2</span> Select Doctor & Time
+            </div>
+        </div>
+
+        <!-- Hospital Selection -->
+        <div class="hospital-cards">
+            {% for hospital in hospitals %}
+            <a href="{{ url_for('patient.book_appointment', hospital_id=hospital.id) }}"
+               class="hospital-card {% if selected_hospital == hospital.id %}selected{% endif %}">
+                <div class="hospital-card-header">
+                    <div class="hospital-icon">&#127968;</div>
+                    <div>
+                        <strong>{{ hospital.name }}</strong>
+                        <small>{{ hospital.address }}</small>
+                    </div>
+                </div>
+                {% if hospital.phone %}
+                <div class="hospital-meta">&#128222; {{ hospital.phone }}</div>
+                {% endif %}
+                <div class="hospital-specialties">
+                    {% for spec in hospital.specialties_list()[:3] %}
+                    <span class="chip">{{ spec }}</span>
+                    {% endfor %}
+                </div>
+            </a>
+            {% endfor %}
+        </div>
+
+        {% if selected_hospital %}
+        <div class="booking-form-section">
+            <h3>Schedule with a Doctor at {{ hospitals|selectattr('id', 'equalto', selected_hospital)|first|attr('name') }}</h3>
+            <form method="POST" class="booking-form">
+                <input type="hidden" name="hospital_id" value="{{ selected_hospital }}">
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="doctor_id">Select Doctor *</label>
+                        <select id="doctor_id" name="doctor_id" class="form-control" required>
+                            <option value="">-- Choose a doctor --</option>
+                            {% for doc in doctors %}
+                            <option value="{{ doc.id }}">Dr. {{ doc.full_name }}
+                                {% if doc.specialty %}({{ doc.specialty }}){% endif %}
+                            </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="appointment_date">Date *</label>
+                        <input type="date" id="appointment_date" name="appointment_date"
+                               class="form-control" required
+                               min="{{ today.strftime('%Y-%m-%d') if today else '' }}">
+                    </div>
+                    <div class="form-group">
+                        <label for="appointment_time">Time *</label>
+                        <select id="appointment_time" name="appointment_time" class="form-control" required>
+                            <option value="">-- Select time --</option>
+                            {% for hour in range(8, 18) %}
+                            <option value="{{ '%02d:00'|format(hour) }}">{{ '%02d:00'|format(hour) }}</option>
+                            <option value="{{ '%02d:30'|format(hour) }}">{{ '%02d:30'|format(hour) }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="reason">Reason for Visit</label>
+                    <textarea id="reason" name="reason" class="form-control" rows="3"
+                              placeholder="Briefly describe your symptoms or reason for the appointment..."></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-lg">Confirm Booking</button>
+            </form>
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+{% block scripts %}
+<script>
+// Set min date to today
+document.addEventListener('DOMContentLoaded', function() {
+    const dateInput = document.getElementById('appointment_date');
+    if (dateInput) {
+        const today = new Date().toISOString().split('T')[0];
+        dateInput.min = today;
+    }
+});
+</script>
+{% endblock %}
+{% endblock %}

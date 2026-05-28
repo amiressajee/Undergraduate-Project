@@ -1,0 +1,127 @@
+{% extends "base.html" %}
+{% block title %}Register{% endblock %}
+{% block body_class %}auth-body{% endblock %}
+
+{% block content %}
+<div class="auth-container wide">
+    <div class="auth-card">
+        <div class="auth-header">
+            <div class="brand-icon large">&#9829;</div>
+            <h1>Create Account</h1>
+            <p>Join MediConnect to manage your health</p>
+        </div>
+
+        <form method="POST" class="auth-form" id="registerForm">
+            <div class="role-selector">
+                <label class="role-option">
+                    <input type="radio" name="role" value="patient" checked onchange="toggleRoleFields()">
+                    <div class="role-card">
+                        <span class="role-icon">&#128100;</span>
+                        <strong>Patient</strong>
+                        <small>Book appointments & manage records</small>
+                    </div>
+                </label>
+                <label class="role-option">
+                    <input type="radio" name="role" value="doctor" onchange="toggleRoleFields()">
+                    <div class="role-card">
+                        <span class="role-icon">&#9877;</span>
+                        <strong>Doctor</strong>
+                        <small>Manage appointments & patient records</small>
+                    </div>
+                </label>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="full_name">Full Name *</label>
+                    <input type="text" id="full_name" name="full_name" class="form-control"
+                           placeholder="John Smith" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email Address *</label>
+                    <input type="email" id="email" name="email" class="form-control"
+                           placeholder="your@email.com" required>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="password">Password *</label>
+                    <div class="input-with-toggle">
+                        <input type="password" id="password" name="password" class="form-control"
+                               placeholder="Min 8 characters" required>
+                        <button type="button" class="toggle-password" onclick="togglePassword('password')">&#128065;</button>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="confirm_password">Confirm Password *</label>
+                    <input type="password" id="confirm_password" name="confirm_password" class="form-control"
+                           placeholder="Repeat password" required>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone" name="phone" class="form-control" placeholder="+44 7700 000000">
+                </div>
+                <div class="form-group">
+                    <label for="gender">Gender</label>
+                    <select id="gender" name="gender" class="form-control">
+                        <option value="">Select gender</option>
+                        <option value="Male">Male</option>
+                        <option value="Female">Female</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-row" id="patientFields">
+                <div class="form-group">
+                    <label for="date_of_birth">Date of Birth</label>
+                    <input type="date" id="date_of_birth" name="date_of_birth" class="form-control">
+                </div>
+                <div class="form-group">
+                    <label for="address">Address</label>
+                    <input type="text" id="address" name="address" class="form-control" placeholder="Your address">
+                </div>
+            </div>
+
+            <div id="doctorFields" style="display:none;">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="hospital_id">Hospital *</label>
+                        <select id="hospital_id" name="hospital_id" class="form-control">
+                            <option value="">Select your hospital</option>
+                            {% for h in hospitals %}
+                            <option value="{{ h.id }}">{{ h.name }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="specialty">Specialty</label>
+                        <input type="text" id="specialty" name="specialty" class="form-control"
+                               placeholder="e.g. Cardiology">
+                    </div>
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block">Create Account</button>
+        </form>
+
+        <div class="auth-footer">
+            <p>Already have an account? <a href="{{ url_for('auth.login') }}">Sign in</a></p>
+        </div>
+    </div>
+</div>
+
+{% block scripts %}
+<script>
+function toggleRoleFields() {
+    const role = document.querySelector('input[name="role"]:checked').value;
+    document.getElementById('doctorFields').style.display = role === 'doctor' ? 'block' : 'none';
+    document.getElementById('patientFields').style.display = role === 'patient' ? 'flex' : 'none';
+}
+</script>
+{% endblock %}
+{% endblock %}

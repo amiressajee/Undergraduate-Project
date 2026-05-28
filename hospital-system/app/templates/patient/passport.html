@@ -1,0 +1,210 @@
+{% extends "base.html" %}
+{% block title %}Patient Passport{% endblock %}
+
+{% block content %}
+<div class="dashboard-container">
+    <div class="page-header">
+        <div>
+            <h1>&#128210; Patient Passport</h1>
+            <p class="text-muted">Your secure, portable medical record</p>
+        </div>
+        <div class="passport-id-badge large">
+            <div class="passport-id-inner">
+                <small>Your Passport ID</small>
+                <strong>{{ current_user.patient_id }}</strong>
+                <button onclick="copyId('{{ current_user.patient_id }}')" class="btn-copy">&#128203;</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Passport Tabs -->
+    <div class="passport-tabs">
+        <button class="passport-tab active" onclick="showTab('records', this)">Medical Records</button>
+        <button class="passport-tab" onclick="showTab('sharing', this)">Sharing Permissions</button>
+        <button class="passport-tab" onclick="showTab('audit', this)">Access Log</button>
+    </div>
+
+    <!-- Medical Records Tab -->
+    <div id="tab-records" class="tab-content active">
+        <div class="record-filters">
+            <a href="{{ url_for('patient.passport', type='all') }}"
+               class="filter-chip {% if active_filter == 'all' %}active{% endif %}">All</a>
+            {% for rt in record_types %}
+            <a href="{{ url_for('patient.passport', type=rt) }}"
+               class="filter-chip {% if active_filter == rt %}active{% endif %}">
+                {{ rt.replace('_', ' ').title() }}
+            </a>
+            {% endfor %}
+        </div>
+
+        {% if records %}
+        <div class="records-grid">
+            {% for item in records %}
+            <div class="record-card {% if item.record.is_sensitive %}sensitive{% endif %}">
+                <div class="record-card-header">
+                    <div class="record-type-pill {{ item.record.record_type }}">
+                        {{ item.record.record_type.replace('_', ' ').title() }}
+                    </div>
+                    {% if item.record.is_sensitive %}
+                    <span class="sensitive-badge">&#128274; Sensitive</span>
+                    {% endif %}
+                </div>
+                <h3>{{ item.record.title }}</h3>
+                <p class="record-description">{{ item.record.description }}</p>
+                {% if item.details and item.details != item.record.description %}
+                <div class="encrypted-details">
+                    <div class="encrypted-header">
+                        <span class="lock-icon">&#128275;</span>
+                        <strong>Decrypted Details</strong>
+                    </div>
+                    <p>{{ item.details }}</p>
+                </div>
+                {% endif %}
+                <div class="record-meta">
+                    <span>&#9879; Dr. {{ item.record.doctor.full_name }}</span>
+                    <span>&#127968; {{ item.record.hospital.name }}</span>
+                    <span>&#128197; {{ item.record.record_date.strftime('%d %b %Y') }}</span>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="empty-state">
+            <div class="empty-icon">&#128203;</div>
+            <h3>No medical records</h3>
+            <p class="text-muted">Records are added by your doctors after appointments. Book an appointment to get started.</p>
+            <a href="{{ url_for('patient.book_appointment') }}" class="btn btn-primary">Book Appointment</a>
+        </div>
+        {% endif %}
+    </div>
+
+    <!-- Sharing Permissions Tab -->
+    <div id="tab-sharing" class="tab-content">
+        <div class="sharing-layout">
+            <div class="sharing-current">
+                <h3>Active Permissions</h3>
+                {% if permissions %}
+                <div class="permissions-list">
+                    {% for perm in permissions %}
+                    <div class="permission-card {% if not perm.is_active %}inactive{% endif %}">
+                        <div class="permission-hospital">
+                            <span class="hospital-icon-sm">&#127968;</span>
+                            <strong>{{ perm.hospital.name }}</strong>
+                        </div>
+                        <div class="permission-details">
+                            <span class="access-badge {{ perm.access_level }}">
+                                {{ perm.access_level.replace('_', ' ').title() }}
+                            </span>
+                            {% if perm.expires_at %}
+                            <span class="text-muted small">Expires: {{ perm.expires_at.strftime('%d %b %Y %H:%M') }}</span>
+                            {% else %}
+                            <span class="text-muted small">No expiry</span>
+                            {% endif %}
+                            <span class="text-muted small">{{ 'Active' if perm.is_active else 'Revoked' }}</span>
+                        </div>
+                        {% if perm.is_active %}
+                        <form method="POST" action="{{ url_for('patient.revoke_access', perm_id=perm.id) }}"
+                              onsubmit="return confirm('Revoke access for this hospital?')">
+                            <button type="submit" class="btn btn-sm btn-danger">Revoke</button>
+                        </form>
+                        {% endif %}
+                    </div>
+                    {% endfor %}
+                </div>
+                {% else %}
+                <div class="empty-state small">
+                    <p class="text-muted">No active sharing permissions. Grant access below.</p>
+                </div>
+                {% endif %}
+            </div>
+
+            <div class="sharing-grant">
+                <h3>Grant Hospital Access</h3>
+                <div class="grant-form-card">
+                    <p class="text-muted">Share your Patient Passport with a hospital so their doctors can view your records.</p>
+                    <form method="POST" action="{{ url_for('patient.grant_access') }}" class="grant-form">
+                        <div class="form-group">
+                            <label>Select Hospital *</label>
+                            <select name="hospital_id" class="form-control" required>
+                                <option value="">-- Choose hospital --</option>
+                                {% for h in hospitals %}
+                                <option value="{{ h.id }}">{{ h.name }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Access Level</label>
+                            <select name="access_level" class="form-control">
+                                <option value="view_basic">Basic — Non-sensitive records only</option>
+                                <option value="view_full">Full — All records (except sensitive)</option>
+                                <option value="view_sensitive">Complete — All records including sensitive</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Expires At (optional)</label>
+                            <input type="datetime-local" name="expires_at" class="form-control">
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-block">Grant Access</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Audit Log Tab -->
+    <div id="tab-audit" class="tab-content">
+        <h3>Access History</h3>
+        <p class="text-muted">A complete log of every time your passport was accessed.</p>
+        {% if access_log %}
+        <div class="audit-table-container">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Date & Time</th>
+                        <th>Accessed By</th>
+                        <th>Hospital</th>
+                        <th>Action</th>
+                        <th>IP Address</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for log in access_log %}
+                    <tr>
+                        <td>{{ log.accessed_at.strftime('%d %b %Y %H:%M') }}</td>
+                        <td>{{ log.accessor.full_name }}</td>
+                        <td>{{ log.hospital.name }}</td>
+                        <td>{{ log.action }}</td>
+                        <td>{{ log.ip_address or '—' }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div class="empty-state">
+            <div class="empty-icon">&#128203;</div>
+            <p class="text-muted">No access history yet. When hospitals view your records, it will appear here.</p>
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+{% block scripts %}
+<script>
+function showTab(name, btn) {
+    document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.passport-tab').forEach(t => t.classList.remove('active'));
+    document.getElementById('tab-' + name).classList.add('active');
+    btn.classList.add('active');
+}
+
+function copyId(id) {
+    navigator.clipboard.writeText(id).then(() => {
+        const btn = document.querySelector('.btn-copy');
+        btn.textContent = '✓';
+        setTimeout(() => btn.textContent = '📋', 1500);
+    });
+}
+</script>
+{% endblock %}
+{% endblock %}

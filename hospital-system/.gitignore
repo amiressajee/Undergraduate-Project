@@ -1,0 +1,41 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+
+# Virtual environments
+venv/
+env/
+.venv/
+
+# Environment & secrets
+.env
+
+# Database (SQLite dev DB)
+*.db
+*.sqlite3
+
+# Screenshots (generated artefacts)
+screenshots/
+
+# Playwright cache
+.playwright/
+
+# Temp scripts used for setup/demo
+screenshot_auth.py
+take_screenshots.py
+
+# Logs
+*.log
+*.err
+
+# VS Code
+.vscode/
+
+# macOS
+.DS_Store

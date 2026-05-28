@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+{% block title %}Manage Appointments{% endblock %}
+
+{% block content %}
+<div class="dashboard-container">
+    <div class="page-header">
+        <div>
+            <h1>Appointments</h1>
+            <p class="text-muted">Manage your patient appointments</p>
+        </div>
+    </div>
+
+    <div class="filter-row">
+        <div class="filter-tabs">
+            <a href="{{ url_for('hospital.appointments', status='all', date=date_filter) }}"
+               class="filter-tab {% if status_filter == 'all' %}active{% endif %}">All</a>
+            <a href="{{ url_for('hospital.appointments', status='pending', date=date_filter) }}"
+               class="filter-tab {% if status_filter == 'pending' %}active{% endif %}">Pending</a>
+            <a href="{{ url_for('hospital.appointments', status='confirmed', date=date_filter) }}"
+               class="filter-tab {% if status_filter == 'confirmed' %}active{% endif %}">Confirmed</a>
+            <a href="{{ url_for('hospital.appointments', status='completed', date=date_filter) }}"
+               class="filter-tab {% if status_filter == 'completed' %}active{% endif %}">Completed</a>
+        </div>
+        <form method="GET" class="date-filter-form">
+            <input type="hidden" name="status" value="{{ status_filter }}">
+            <input type="date" name="date" value="{{ date_filter }}" class="form-control inline">
+            <button type="submit" class="btn btn-outline btn-sm">Filter</button>
+            {% if date_filter %}<a href="{{ url_for('hospital.appointments', status=status_filter) }}" class="btn btn-sm">Clear</a>{% endif %}
+        </form>
+    </div>
+
+    {% if appointments %}
+    <div class="appointments-table-container">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Date & Time</th>
+                    <th>Patient</th>
+                    <th>Passport ID</th>
+                    <th>Reason</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for appt in appointments %}
+                <tr>
+                    <td>
+                        <strong>{{ appt.appointment_date.strftime('%d %b %Y') }}</strong><br>
+                        <small>{{ appt.appointment_time.strftime('%H:%M') }}</small>
+                    </td>
+                    <td>{{ appt.patient.full_name }}</td>
+                    <td>
+                        {% if appt.patient.patient_id %}
+                        <span class="passport-id-chip">{{ appt.patient.patient_id }}</span>
+                        {% else %}&mdash;{% endif %}
+                    </td>
+                    <td>{{ appt.reason[:50] if appt.reason else '—' }}</td>
+                    <td><span class="status-badge {{ appt.status }}">{{ appt.status.title() }}</span></td>
+                    <td>
+                        <div class="action-buttons">
+                            {% if appt.status == 'pending' %}
+                            <form method="POST" action="{{ url_for('hospital.update_appointment', appt_id=appt.id) }}" class="inline-form">
+                                <input type="hidden" name="status" value="confirmed">
+                                <button type="submit" class="btn btn-sm btn-success">Confirm</button>
+                            </form>
+                            {% endif %}
+                            {% if appt.status == 'confirmed' %}
+                            <a href="{{ url_for('hospital.add_record', patient_id=appt.patient_id, appointment_id=appt.id) }}"
+                               class="btn btn-sm btn-primary">Add Record</a>
+                            <form method="POST" action="{{ url_for('hospital.update_appointment', appt_id=appt.id) }}" class="inline-form">
+                                <input type="hidden" name="status" value="completed">
+                                <button type="submit" class="btn btn-sm btn-outline">Complete</button>
+                            </form>
+                            {% endif %}
+                            {% if appt.status in ('pending', 'confirmed') %}
+                            <form method="POST" action="{{ url_for('hospital.update_appointment', appt_id=appt.id) }}"
+                                  class="inline-form" onsubmit="return confirm('Cancel this appointment?')">
+                                <input type="hidden" name="status" value="cancelled">
+                                <button type="submit" class="btn btn-sm btn-danger">Cancel</button>
+                            </form>
+                            {% endif %}
+                        </div>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="empty-state large">
+        <div class="empty-icon">&#128197;</div>
+        <h3>No appointments found</h3>
+        <p class="text-muted">No appointments match your current filter.</p>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

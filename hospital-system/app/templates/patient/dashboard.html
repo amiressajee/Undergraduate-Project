@@ -1,0 +1,153 @@
+{% extends "base.html" %}
+{% block title %}Patient Dashboard{% endblock %}
+
+{% block content %}
+<div class="dashboard-container">
+    <div class="page-header">
+        <div>
+            <h1>Welcome, {{ current_user.full_name.split(' ')[0] }}!</h1>
+            <p class="text-muted">Here's your health overview for today</p>
+        </div>
+        {% if current_user.patient_id %}
+        <div class="passport-id-badge">
+            <span class="passport-icon">&#128210;</span>
+            <div>
+                <small>Your Passport ID</small>
+                <strong>{{ current_user.patient_id }}</strong>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+
+    {% if notifications %}
+    <div class="notifications-strip">
+        {% for notif in notifications %}
+        <div class="notification-item" id="notif-{{ notif.id }}">
+            <span class="notif-dot"></span>
+            <strong>{{ notif.title }}:</strong> {{ notif.message }}
+            <button onclick="markRead({{ notif.id }})" class="notif-dismiss">&#10005;</button>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <div class="stats-row">
+        <div class="stat-card blue">
+            <div class="stat-icon">&#128197;</div>
+            <div class="stat-info">
+                <div class="stat-number">{{ total_appointments }}</div>
+                <div class="stat-label">Total Appointments</div>
+            </div>
+        </div>
+        <div class="stat-card green">
+            <div class="stat-icon">&#128203;</div>
+            <div class="stat-info">
+                <div class="stat-number">{{ total_records }}</div>
+                <div class="stat-label">Medical Records</div>
+            </div>
+        </div>
+        <div class="stat-card purple">
+            <div class="stat-icon">&#127968;</div>
+            <div class="stat-info">
+                <div class="stat-number">{{ active_permissions }}</div>
+                <div class="stat-label">Active Shares</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="dashboard-grid">
+        <div class="dashboard-section">
+            <div class="section-header">
+                <h2>Upcoming Appointments</h2>
+                <a href="{{ url_for('patient.book_appointment') }}" class="btn btn-primary btn-sm">+ Book New</a>
+            </div>
+            {% if upcoming %}
+            <div class="appointments-list">
+                {% for appt in upcoming %}
+                <div class="appointment-item">
+                    <div class="appt-date-block">
+                        <span class="appt-day">{{ appt.appointment_date.strftime('%d') }}</span>
+                        <span class="appt-month">{{ appt.appointment_date.strftime('%b') }}</span>
+                    </div>
+                    <div class="appt-info">
+                        <strong>Dr. {{ appt.doctor.full_name }}</strong>
+                        <span class="text-muted">{{ appt.hospital.name }}</span>
+                        <span class="text-muted">{{ appt.appointment_time.strftime('%H:%M') }}</span>
+                        {% if appt.reason %}<p class="appt-reason">{{ appt.reason[:60] }}{% if appt.reason|length > 60 %}...{% endif %}</p>{% endif %}
+                    </div>
+                    <span class="status-badge {{ appt.status }}">{{ appt.status.title() }}</span>
+                </div>
+                {% endfor %}
+            </div>
+            <a href="{{ url_for('patient.appointments') }}" class="view-all-link">View all appointments &rarr;</a>
+            {% else %}
+            <div class="empty-state">
+                <div class="empty-icon">&#128197;</div>
+                <p>No upcoming appointments</p>
+                <a href="{{ url_for('patient.book_appointment') }}" class="btn btn-primary">Book Now</a>
+            </div>
+            {% endif %}
+        </div>
+
+        <div class="dashboard-section">
+            <div class="section-header">
+                <h2>Recent Records</h2>
+                <a href="{{ url_for('patient.passport') }}" class="btn btn-outline btn-sm">View Passport</a>
+            </div>
+            {% if recent_records %}
+            <div class="records-list">
+                {% for r in recent_records %}
+                <div class="record-item">
+                    <div class="record-type-icon {{ r.record_type }}">{{ r.record_type[0].upper() }}</div>
+                    <div class="record-info">
+                        <strong>{{ r.title }}</strong>
+                        <span class="text-muted">{{ r.hospital.name }}</span>
+                        <span class="text-muted">{{ r.record_date.strftime('%d %b %Y') }}</span>
+                    </div>
+                    <span class="record-type-badge">{{ r.record_type.replace('_', ' ').title() }}</span>
+                </div>
+                {% endfor %}
+            </div>
+            <a href="{{ url_for('patient.passport') }}" class="view-all-link">View full passport &rarr;</a>
+            {% else %}
+            <div class="empty-state">
+                <div class="empty-icon">&#128203;</div>
+                <p>No medical records yet</p>
+                <p class="text-muted small">Records are added by doctors after appointments</p>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="quick-actions">
+        <h2>Quick Actions</h2>
+        <div class="actions-grid">
+            <a href="{{ url_for('patient.book_appointment') }}" class="action-card">
+                <span class="action-icon">&#128197;</span>
+                <span>Book Appointment</span>
+            </a>
+            <a href="{{ url_for('patient.passport') }}" class="action-card">
+                <span class="action-icon">&#128210;</span>
+                <span>View Passport</span>
+            </a>
+            <a href="{{ url_for('patient.appointments') }}" class="action-card">
+                <span class="action-icon">&#128203;</span>
+                <span>My Appointments</span>
+            </a>
+            <a href="{{ url_for('patient.profile') }}" class="action-card">
+                <span class="action-icon">&#128100;</span>
+                <span>Edit Profile</span>
+            </a>
+        </div>
+    </div>
+</div>
+
+{% block scripts %}
+<script>
+function markRead(id) {
+    fetch(`/patient/notifications/read/${id}`, {method: 'POST'})
+        .then(() => document.getElementById(`notif-${id}`).remove());
+}
+</script>
+{% endblock %}
+{% endblock %}

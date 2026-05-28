@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% block title %}My Appointments{% endblock %}
+
+{% block content %}
+<div class="dashboard-container">
+    <div class="page-header">
+        <div>
+            <h1>My Appointments</h1>
+            <p class="text-muted">Manage all your appointments</p>
+        </div>
+        <a href="{{ url_for('patient.book_appointment') }}" class="btn btn-primary">+ Book New</a>
+    </div>
+
+    <div class="filter-tabs">
+        <a href="{{ url_for('patient.appointments', status='all') }}"
+           class="filter-tab {% if status_filter == 'all' %}active{% endif %}">All</a>
+        <a href="{{ url_for('patient.appointments', status='pending') }}"
+           class="filter-tab {% if status_filter == 'pending' %}active{% endif %}">Pending</a>
+        <a href="{{ url_for('patient.appointments', status='confirmed') }}"
+           class="filter-tab {% if status_filter == 'confirmed' %}active{% endif %}">Confirmed</a>
+        <a href="{{ url_for('patient.appointments', status='completed') }}"
+           class="filter-tab {% if status_filter == 'completed' %}active{% endif %}">Completed</a>
+        <a href="{{ url_for('patient.appointments', status='cancelled') }}"
+           class="filter-tab {% if status_filter == 'cancelled' %}active{% endif %}">Cancelled</a>
+    </div>
+
+    {% if appointments %}
+    <div class="appointments-table-container">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Date & Time</th>
+                    <th>Doctor</th>
+                    <th>Hospital</th>
+                    <th>Reason</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for appt in appointments %}
+                <tr>
+                    <td>
+                        <strong>{{ appt.appointment_date.strftime('%d %b %Y') }}</strong><br>
+                        <small>{{ appt.appointment_time.strftime('%H:%M') }}</small>
+                    </td>
+                    <td>Dr. {{ appt.doctor.full_name }}{% if appt.doctor.specialty %}<br><small>{{ appt.doctor.specialty }}</small>{% endif %}</td>
+                    <td>{{ appt.hospital.name }}</td>
+                    <td>{{ appt.reason[:50] if appt.reason else '—' }}{% if appt.reason and appt.reason|length > 50 %}...{% endif %}</td>
+                    <td><span class="status-badge {{ appt.status }}">{{ appt.status.title() }}</span></td>
+                    <td>
+                        {% if appt.status in ('pending', 'confirmed') %}
+                        <form method="POST" action="{{ url_for('patient.cancel_appointment', appt_id=appt.id) }}"
+                              onsubmit="return confirm('Cancel this appointment?')">
+                            <button type="submit" class="btn btn-sm btn-danger">Cancel</button>
+                        </form>
+                        {% else %}
+                        <span class="text-muted">—</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% if appt.notes %}
+                <tr class="notes-row">
+                    <td colspan="6"><strong>Doctor's Notes:</strong> {{ appt.notes }}</td>
+                </tr>
+                {% endif %}
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="empty-state large">
+        <div class="empty-icon">&#128197;</div>
+        <h3>No appointments found</h3>
+        <p class="text-muted">{% if status_filter != 'all' %}No {{ status_filter }} appointments.{% else %}You haven't booked any appointments yet.{% endif %}</p>
+        <a href="{{ url_for('patient.book_appointment') }}" class="btn btn-primary">Book Your First Appointment</a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

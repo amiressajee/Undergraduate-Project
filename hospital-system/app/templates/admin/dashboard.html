@@ -1,0 +1,136 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard{% endblock %}
+
+{% block content %}
+<div class="dashboard-container">
+    <div class="page-header">
+        <div>
+            <h1>Admin Dashboard</h1>
+            <p class="text-muted">System overview and management</p>
+        </div>
+    </div>
+
+    <div class="stats-row stats-row-wide">
+        <div class="stat-card blue">
+            <div class="stat-icon">&#128100;</div>
+            <div class="stat-info">
+                <div class="stat-number">{{ stats.total_patients }}</div>
+                <div class="stat-label">Patients</div>
+            </div>
+        </div>
+        <div class="stat-card green">
+            <div class="stat-icon">&#9877;</div>
+            <div class="stat-info">
+                <div class="stat-number">{{ stats.total_doctors }}</div>
+                <div class="stat-label">Doctors</div>
+            </div>
+        </div>
+        <div class="stat-card purple">
+            <div class="stat-icon">&#127968;</div>
+            <div class="stat-info">
+                <div class="stat-number">{{ stats.total_hospitals }}</div>
+                <div class="stat-label">Hospitals</div>
+            </div>
+        </div>
+        <div class="stat-card orange">
+            <div class="stat-icon">&#128197;</div>
+            <div class="stat-info">
+                <div class="stat-number">{{ stats.total_appointments }}</div>
+                <div class="stat-label">Appointments</div>
+            </div>
+        </div>
+        <div class="stat-card teal">
+            <div class="stat-icon">&#128203;</div>
+            <div class="stat-info">
+                <div class="stat-number">{{ stats.total_records }}</div>
+                <div class="stat-label">Medical Records</div>
+            </div>
+        </div>
+        <div class="stat-card red">
+            <div class="stat-icon">&#128210;</div>
+            <div class="stat-info">
+                <div class="stat-number">{{ stats.active_permissions }}</div>
+                <div class="stat-label">Active Passport Shares</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="dashboard-grid">
+        <div class="dashboard-section">
+            <div class="section-header">
+                <h2>Recent Users</h2>
+                <a href="{{ url_for('admin.users') }}" class="btn btn-outline btn-sm">Manage Users</a>
+            </div>
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Role</th>
+                        <th>Email</th>
+                        <th>Joined</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for user in recent_users %}
+                    <tr>
+                        <td>{{ user.full_name }}</td>
+                        <td><span class="role-badge {{ user.role }}">{{ user.role.title() }}</span></td>
+                        <td>{{ user.email }}</td>
+                        <td>{{ user.created_at.strftime('%d %b %Y') }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <div class="dashboard-section">
+            <div class="section-header">
+                <h2>Recent Appointments</h2>
+                <span class="text-muted small">All hospitals</span>
+            </div>
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Patient</th>
+                        <th>Doctor</th>
+                        <th>Date</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for appt in recent_appointments %}
+                    <tr>
+                        <td>{{ appt.patient.full_name }}</td>
+                        <td>Dr. {{ appt.doctor.full_name }}</td>
+                        <td>{{ appt.appointment_date.strftime('%d %b') }}</td>
+                        <td><span class="status-badge {{ appt.status }}">{{ appt.status.title() }}</span></td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="quick-actions">
+        <h2>Admin Actions</h2>
+        <div class="actions-grid">
+            <a href="{{ url_for('admin.add_hospital') }}" class="action-card">
+                <span class="action-icon">&#127968;</span>
+                <span>Add Hospital</span>
+            </a>
+            <a href="{{ url_for('admin.add_doctor') }}" class="action-card">
+                <span class="action-icon">&#9877;</span>
+                <span>Add Doctor</span>
+            </a>
+            <a href="{{ url_for('admin.users') }}" class="action-card">
+                <span class="action-icon">&#128100;</span>
+                <span>Manage Users</span>
+            </a>
+            <a href="{{ url_for('admin.hospitals') }}" class="action-card">
+                <span class="action-icon">&#127968;</span>
+                <span>Manage Hospitals</span>
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

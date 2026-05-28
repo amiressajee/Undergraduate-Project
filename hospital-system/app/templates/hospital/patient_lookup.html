@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+{% block title %}Patient Lookup{% endblock %}
+
+{% block content %}
+<div class="dashboard-container">
+    <div class="page-header">
+        <div>
+            <h1>&#128270; Patient Passport Lookup</h1>
+            <p class="text-muted">Search for a patient using their Passport ID to view their medical records</p>
+        </div>
+    </div>
+
+    <div class="lookup-container">
+        <div class="lookup-search-card">
+            <div class="lookup-icon">&#128210;</div>
+            <h3>Enter Patient Passport ID</h3>
+            <p class="text-muted">The patient must have granted your hospital access to their passport.</p>
+            <form method="POST" class="lookup-form">
+                <div class="search-input-group">
+                    <input type="text" name="passport_id" class="form-control search-input"
+                           placeholder="e.g. PP-A7B2X9K1" value="{{ request.form.get('passport_id', '') }}"
+                           pattern="PP-[A-Z0-9]{8}" title="Format: PP-XXXXXXXX" required
+                           style="text-transform: uppercase;">
+                    <button type="submit" class="btn btn-primary">Search</button>
+                </div>
+            </form>
+        </div>
+
+        {% if patient is not none and not patient %}
+        <div class="lookup-result-empty">
+            <div class="empty-icon">&#128269;</div>
+            <h3>Patient Not Found</h3>
+            <p>No patient was found with that Passport ID. Please check the ID and try again.</p>
+        </div>
+        {% endif %}
+
+        {% if patient %}
+        <div class="patient-found-header">
+            <div class="patient-avatar-large">{{ patient.full_name[0].upper() }}</div>
+            <div class="patient-found-info">
+                <h2>{{ patient.full_name }}</h2>
+                <div class="patient-meta-chips">
+                    <span class="chip">{{ patient.patient_id }}</span>
+                    {% if patient.age() %}<span class="chip">Age {{ patient.age() }}</span>{% endif %}
+                    {% if patient.gender %}<span class="chip">{{ patient.gender }}</span>{% endif %}
+                    {% if patient.phone %}<span class="chip">{{ patient.phone }}</span>{% endif %}
+                </div>
+            </div>
+            {% if permission and permission.is_active %}
+            <div class="access-granted-badge">
+                <span class="access-badge {{ permission.access_level }}">
+                    &#128275; {{ permission.access_level.replace('_', ' ').title() }}
+                </span>
+            </div>
+            {% endif %}
+        </div>
+
+        {% if records %}
+        <div class="section-header">
+            <h3>Medical Records ({{ records|length }} found)</h3>
+            <a href="{{ url_for('hospital.add_record', patient_id=patient.id) }}" class="btn btn-primary btn-sm">+ Add Record</a>
+        </div>
+        <div class="records-grid">
+            {% for item in records %}
+            <div class="record-card">
+                <div class="record-card-header">
+                    <div class="record-type-pill {{ item.record.record_type }}">
+                        {{ item.record.record_type.replace('_', ' ').title() }}
+                    </div>
+                    {% if item.record.is_sensitive and permission and permission.access_level == 'view_sensitive' %}
+                    <span class="sensitive-badge">&#128274; Sensitive</span>
+                    {% endif %}
+                </div>
+                <h3>{{ item.record.title }}</h3>
+                <p>{{ item.record.description }}</p>
+                {% if item.details and item.details != item.record.description %}
+                <div class="encrypted-details">
+                    <div class="encrypted-header">
+                        <span class="lock-icon">&#128275;</span>
+                        <strong>Decrypted Details</strong>
+                    </div>
+                    <p>{{ item.details }}</p>
+                </div>
+                {% endif %}
+                <div class="record-meta">
+                    <span>&#9879; Dr. {{ item.record.doctor.full_name }}</span>
+                    <span>&#127968; {{ item.record.hospital.name }}</span>
+                    <span>&#128197; {{ item.record.record_date.strftime('%d %b %Y') }}</span>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% elif patient and permission and not permission.is_active %}
+        <div class="access-denied-card">
+            <div class="empty-icon">&#128274;</div>
+            <h3>Access Revoked</h3>
+            <p>This patient has revoked your hospital's access to their passport.</p>
+        </div>
+        {% elif patient and not permission %}
+        <div class="access-denied-card">
+            <div class="empty-icon">&#128274;</div>
+            <h3>No Access Granted</h3>
+            <p>This patient has not granted {{ current_user.hospital.name if current_user.hospital else 'your hospital' }} access to their Patient Passport.</p>
+            <p class="text-muted">The patient must log in to their account and grant access from their Passport settings.</p>
+        </div>
+        {% endif %}
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

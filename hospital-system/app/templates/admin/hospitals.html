@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Manage Hospitals{% endblock %}
+
+{% block content %}
+<div class="dashboard-container">
+    <div class="page-header">
+        <div>
+            <h1>Hospitals</h1>
+            <p class="text-muted">Manage partner hospitals in the network</p>
+        </div>
+        <a href="{{ url_for('admin.add_hospital') }}" class="btn btn-primary">+ Add Hospital</a>
+    </div>
+
+    <div class="hospitals-grid">
+        {% for h in hospitals %}
+        <div class="hospital-admin-card">
+            <div class="hospital-admin-header">
+                <div class="hospital-icon-lg">&#127968;</div>
+                <div>
+                    <h3>{{ h.name }}</h3>
+                    <p class="text-muted">{{ h.address }}</p>
+                </div>
+                <a href="{{ url_for('admin.edit_hospital', hid=h.id) }}" class="btn btn-sm btn-outline">Edit</a>
+            </div>
+            <div class="hospital-admin-details">
+                {% if h.phone %}<span>&#128222; {{ h.phone }}</span>{% endif %}
+                {% if h.email %}<span>&#9993; {{ h.email }}</span>{% endif %}
+            </div>
+            {% if h.specialties %}
+            <div class="hospital-specialties">
+                {% for spec in h.specialties_list() %}
+                <span class="chip">{{ spec }}</span>
+                {% endfor %}
+            </div>
+            {% endif %}
+            <div class="hospital-admin-stats">
+                <span>{{ h.doctors.count() }} doctors</span>
+                <span>{{ h.appointments.count() }} appointments</span>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,129 @@
+{% extends "base.html" %}
+{% block title %}Doctor Dashboard{% endblock %}
+
+{% block content %}
+<div class="dashboard-container">
+    <div class="page-header">
+        <div>
+            <h1>Dr. {{ current_user.full_name.split(' ')[0] }}'s Dashboard</h1>
+            <p class="text-muted">
+                {{ current_user.specialty or 'General Practice' }} &mdash;
+                {{ current_user.hospital.name if current_user.hospital else 'No Hospital Assigned' }}
+            </p>
+        </div>
+        <div class="date-display">{{ now.strftime('%A, %d %B %Y') if now else '' }}</div>
+    </div>
+
+    <div class="stats-row">
+        <div class="stat-card blue">
+            <div class="stat-icon">&#128197;</div>
+            <div class="stat-info">
+                <div class="stat-number">{{ today_appts|length }}</div>
+                <div class="stat-label">Today's Appointments</div>
+            </div>
+        </div>
+        <div class="stat-card orange">
+            <div class="stat-icon">&#9203;</div>
+            <div class="stat-info">
+                <div class="stat-number">{{ pending_appts|length }}</div>
+                <div class="stat-label">Pending Confirmations</div>
+            </div>
+        </div>
+        <div class="stat-card green">
+            <div class="stat-icon">&#128100;</div>
+            <div class="stat-info">
+                <div class="stat-number">{{ total_patients }}</div>
+                <div class="stat-label">Total Patients</div>
+            </div>
+        </div>
+        <div class="stat-card purple">
+            <div class="stat-icon">&#9989;</div>
+            <div class="stat-info">
+                <div class="stat-number">{{ completed_today }}</div>
+                <div class="stat-label">Completed Today</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="dashboard-grid">
+        <div class="dashboard-section">
+            <div class="section-header">
+                <h2>Today's Schedule</h2>
+                <a href="{{ url_for('hospital.appointments') }}" class="btn btn-outline btn-sm">All Appointments</a>
+            </div>
+            {% if today_appts %}
+            <div class="appointments-list">
+                {% for appt in today_appts %}
+                <div class="appointment-item doctor-view">
+                    <div class="appt-time-block">{{ appt.appointment_time.strftime('%H:%M') }}</div>
+                    <div class="appt-info">
+                        <strong>{{ appt.patient.full_name }}</strong>
+                        {% if appt.patient.patient_id %}
+                        <span class="passport-id-chip">{{ appt.patient.patient_id }}</span>
+                        {% endif %}
+                        {% if appt.reason %}<p class="appt-reason">{{ appt.reason[:80] }}</p>{% endif %}
+                    </div>
+                    <div class="appt-actions">
+                        <span class="status-badge {{ appt.status }}">{{ appt.status.title() }}</span>
+                        <a href="{{ url_for('hospital.add_record', patient_id=appt.patient_id, appointment_id=appt.id) }}"
+                           class="btn btn-sm btn-outline">Add Record</a>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <div class="empty-state">
+                <div class="empty-icon">&#9786;</div>
+                <p>No appointments scheduled for today</p>
+            </div>
+            {% endif %}
+        </div>
+
+        <div class="dashboard-section">
+            <div class="section-header">
+                <h2>Pending Confirmations</h2>
+            </div>
+            {% if pending_appts %}
+            <div class="appointments-list">
+                {% for appt in pending_appts %}
+                <div class="appointment-item">
+                    <div class="appt-date-block">
+                        <span class="appt-day">{{ appt.appointment_date.strftime('%d') }}</span>
+                        <span class="appt-month">{{ appt.appointment_date.strftime('%b') }}</span>
+                    </div>
+                    <div class="appt-info">
+                        <strong>{{ appt.patient.full_name }}</strong>
+                        <span class="text-muted">{{ appt.appointment_time.strftime('%H:%M') }}</span>
+                        {% if appt.reason %}<p class="appt-reason">{{ appt.reason[:60] }}</p>{% endif %}
+                    </div>
+                    <form method="POST" action="{{ url_for('hospital.update_appointment', appt_id=appt.id) }}">
+                        <input type="hidden" name="status" value="confirmed">
+                        <button type="submit" class="btn btn-sm btn-success">Confirm</button>
+                    </form>
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <div class="empty-state">
+                <div class="empty-icon">&#9989;</div>
+                <p>No pending confirmations</p>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="quick-actions">
+        <h2>Quick Actions</h2>
+        <div class="actions-grid">
+            <a href="{{ url_for('hospital.patient_lookup') }}" class="action-card">
+                <span class="action-icon">&#128270;</span>
+                <span>Lookup Patient</span>
+            </a>
+            <a href="{{ url_for('hospital.appointments') }}" class="action-card">
+                <span class="action-icon">&#128197;</span>
+                <span>All Appointments</span>
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

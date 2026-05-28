@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}MediConnect{% endblock %} - Hospital Booking System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="{% block body_class %}{% endblock %}">
+
+{% if current_user.is_authenticated %}
+<nav class="navbar">
+    <div class="navbar-brand">
+        <div class="brand-icon">&#9829;</div>
+        <span>MediConnect</span>
+    </div>
+    <div class="navbar-nav">
+        {% if current_user.role == 'patient' %}
+            <a href="{{ url_for('patient.dashboard') }}" class="nav-link {% if request.endpoint == 'patient.dashboard' %}active{% endif %}">Dashboard</a>
+            <a href="{{ url_for('patient.book_appointment') }}" class="nav-link {% if request.endpoint == 'patient.book_appointment' %}active{% endif %}">Book</a>
+            <a href="{{ url_for('patient.appointments') }}" class="nav-link {% if request.endpoint == 'patient.appointments' %}active{% endif %}">Appointments</a>
+            <a href="{{ url_for('patient.passport') }}" class="nav-link passport-link {% if request.endpoint == 'patient.passport' %}active{% endif %}">
+                <span class="passport-icon">&#128210;</span> Passport
+            </a>
+            <a href="{{ url_for('patient.profile') }}" class="nav-link {% if request.endpoint == 'patient.profile' %}active{% endif %}">Profile</a>
+        {% elif current_user.role == 'doctor' %}
+            <a href="{{ url_for('hospital.dashboard') }}" class="nav-link {% if request.endpoint == 'hospital.dashboard' %}active{% endif %}">Dashboard</a>
+            <a href="{{ url_for('hospital.appointments') }}" class="nav-link {% if request.endpoint == 'hospital.appointments' %}active{% endif %}">Appointments</a>
+            <a href="{{ url_for('hospital.patient_lookup') }}" class="nav-link {% if request.endpoint == 'hospital.patient_lookup' %}active{% endif %}">Patient Lookup</a>
+        {% elif current_user.role == 'admin' %}
+            <a href="{{ url_for('admin.dashboard') }}" class="nav-link {% if request.endpoint == 'admin.dashboard' %}active{% endif %}">Dashboard</a>
+            <a href="{{ url_for('admin.hospitals') }}" class="nav-link {% if request.endpoint == 'admin.hospitals' %}active{% endif %}">Hospitals</a>
+            <a href="{{ url_for('admin.users') }}" class="nav-link {% if request.endpoint == 'admin.users' %}active{% endif %}">Users</a>
+        {% endif %}
+    </div>
+    <div class="navbar-user">
+        <div class="user-avatar">{{ current_user.full_name[0].upper() }}</div>
+        <span class="user-name">{{ current_user.full_name.split(' ')[0] }}</span>
+        <a href="{{ url_for('auth.logout') }}" class="btn-logout">Logout</a>
+    </div>
+</nav>
+{% endif %}
+
+<div class="page-wrapper {% if not current_user.is_authenticated %}no-nav{% endif %}">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+        <div class="flash-container">
+            {% for category, message in messages %}
+            <div class="alert alert-{{ category }}">
+                <span>{{ message }}</span>
+                <button class="alert-close" onclick="this.parentElement.remove()">&#10005;</button>
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+</div>
+
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>
