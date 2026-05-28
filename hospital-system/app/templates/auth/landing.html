@@ -62,39 +62,319 @@
     </div>
 </section>
 
-<section class="features">
+<!-- ── TRUST BAR ─────────────────────────────────────────────────── -->
+<section class="trust-bar">
     <div class="container">
-        <h2 class="section-title">Everything you need in one place</h2>
+        <div class="trust-stats">
+            <div class="trust-stat">
+                <span class="trust-number">3</span>
+                <span class="trust-label">Partner Hospitals</span>
+            </div>
+            <div class="trust-divider"></div>
+            <div class="trust-stat">
+                <span class="trust-number">AES‑256</span>
+                <span class="trust-label">Encryption Standard</span>
+            </div>
+            <div class="trust-divider"></div>
+            <div class="trust-stat">
+                <span class="trust-number">100%</span>
+                <span class="trust-label">Patient-Controlled Access</span>
+            </div>
+            <div class="trust-divider"></div>
+            <div class="trust-stat">
+                <span class="trust-number">8</span>
+                <span class="trust-label">Record Types Supported</span>
+            </div>
+            <div class="trust-divider"></div>
+            <div class="trust-stat">
+                <span class="trust-number">3</span>
+                <span class="trust-label">Access Permission Levels</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ── FEATURE SPOTLIGHTS ────────────────────────────────────────── -->
+<section class="features-section">
+    <div class="container">
+        <div class="features-header">
+            <div class="section-badge">Features</div>
+            <h2>Everything you need in one place</h2>
+            <p class="features-subheading">A complete platform connecting patients and hospitals — built around privacy, simplicity, and real-world usability.</p>
+        </div>
+
+        <!-- Spotlight 1 — Patient Passport -->
+        <div class="spotlight spotlight-left">
+            <div class="spotlight-visual">
+                <div class="spotlight-mockup passport-mockup">
+                    <div class="mockup-header">
+                        <span class="mockup-dot red"></span>
+                        <span class="mockup-dot yellow"></span>
+                        <span class="mockup-dot green"></span>
+                        <span class="mockup-title">Patient Passport</span>
+                    </div>
+                    <div class="mockup-body">
+                        <div class="mockup-record-row blue-pill">Diagnosis &nbsp;·&nbsp; Mild Hypertension</div>
+                        <div class="mockup-record-row green-pill">Prescription &nbsp;·&nbsp; Ramipril 2.5mg</div>
+                        <div class="mockup-record-row purple-pill">Lab Result &nbsp;·&nbsp; Blood Count Panel <span class="lock-chip">🔒</span></div>
+                        <div class="mockup-record-row orange-pill">Allergy &nbsp;·&nbsp; Penicillin</div>
+                        <div class="mockup-record-row teal-pill">Vaccination &nbsp;·&nbsp; COVID-19 Booster</div>
+                        <div class="mockup-share-bar">
+                            <span>Shared with</span>
+                            <span class="share-chip">City General</span>
+                            <span class="share-chip">St. Mary</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="spotlight-content">
+                <div class="spotlight-badge green">&#128210; Patient Passport</div>
+                <h3>Your entire medical history, always with you</h3>
+                <p>Every diagnosis, prescription, lab result, allergy, and vaccination in one secure digital record. Your Passport travels with you — not locked inside a single hospital's system.</p>
+                <ul class="spotlight-list">
+                    <li>&#10003;&nbsp; 8 structured record types</li>
+                    <li>&#10003;&nbsp; AES-256 encrypted sensitive fields</li>
+                    <li>&#10003;&nbsp; Instantly accessible from any partner hospital</li>
+                    <li>&#10003;&nbsp; Unique <code>PP-XXXXXXXX</code> Passport ID</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Spotlight 2 — Access Control -->
+        <div class="spotlight spotlight-right">
+            <div class="spotlight-content">
+                <div class="spotlight-badge purple">&#128274; Access Control</div>
+                <h3>You decide who sees what — and when</h3>
+                <p>Share your passport with any hospital at three levels of granularity. Set an expiry date on access, revoke it anytime. Every lookup is logged so you always know exactly who viewed your records.</p>
+                <ul class="spotlight-list">
+                    <li>&#10003;&nbsp; Basic, Full, or Sensitive access levels</li>
+                    <li>&#10003;&nbsp; Optional expiry timestamps on shares</li>
+                    <li>&#10003;&nbsp; One-click revoke from your dashboard</li>
+                    <li>&#10003;&nbsp; Full audit log with IP and timestamp</li>
+                </ul>
+            </div>
+            <div class="spotlight-visual">
+                <div class="spotlight-mockup access-mockup">
+                    <div class="mockup-header">
+                        <span class="mockup-dot red"></span>
+                        <span class="mockup-dot yellow"></span>
+                        <span class="mockup-dot green"></span>
+                        <span class="mockup-title">Sharing Permissions</span>
+                    </div>
+                    <div class="mockup-body">
+                        <div class="mockup-perm-row">
+                            <span>&#127968; City General Hospital</span>
+                            <span class="perm-badge full">View Full</span>
+                            <span class="revoke-btn">Revoke</span>
+                        </div>
+                        <div class="mockup-perm-row">
+                            <span>&#127968; St. Mary Medical Centre</span>
+                            <span class="perm-badge basic">View Basic</span>
+                            <span class="revoke-btn">Revoke</span>
+                        </div>
+                        <div class="mockup-audit">
+                            <div class="audit-title">Access Log</div>
+                            <div class="audit-row"><span class="audit-dot"></span> Dr. Clarke viewed records · 10 min ago</div>
+                            <div class="audit-row"><span class="audit-dot"></span> City General lookup · 2 days ago</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Spotlight 3 — Booking -->
+        <div class="spotlight spotlight-left">
+            <div class="spotlight-visual">
+                <div class="spotlight-mockup booking-mockup">
+                    <div class="mockup-header">
+                        <span class="mockup-dot red"></span>
+                        <span class="mockup-dot yellow"></span>
+                        <span class="mockup-dot green"></span>
+                        <span class="mockup-title">Book Appointment</span>
+                    </div>
+                    <div class="mockup-body">
+                        <div class="mockup-step-row active-step">&#9312; Choose Hospital</div>
+                        <div class="mockup-hospital-row">&#127968; City General Hospital <span class="selected-chip">Selected</span></div>
+                        <div class="mockup-step-row">&#9313; Select Doctor &amp; Time</div>
+                        <div class="mockup-field">Dr. James Clarke — Cardiology</div>
+                        <div class="mockup-field">Thursday, 5 June 2026 · 10:30</div>
+                        <div class="mockup-confirm-btn">Confirm Booking</div>
+                    </div>
+                </div>
+            </div>
+            <div class="spotlight-content">
+                <div class="spotlight-badge blue">&#128197; Smart Booking</div>
+                <h3>Book at any hospital in seconds</h3>
+                <p>A clean two-step flow takes you from hospital selection to confirmed appointment. Slot conflicts are checked automatically, and both you and the doctor receive instant notifications.</p>
+                <ul class="spotlight-list">
+                    <li>&#10003;&nbsp; 3 partner hospitals, all specialists</li>
+                    <li>&#10003;&nbsp; Real-time conflict detection</li>
+                    <li>&#10003;&nbsp; Doctor's notes returned after visits</li>
+                    <li>&#10003;&nbsp; Cancel anytime before the appointment</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ── ROLE FEATURE TABS ─────────────────────────────────────────── -->
+<section class="role-features-section">
+    <div class="container">
+        <div class="features-header">
+            <div class="section-badge">Built for everyone</div>
+            <h2>Tailored to your role</h2>
+            <p class="features-subheading">Whether you are a patient managing your own care or a doctor serving multiple patients, MediConnect has dedicated tools for you.</p>
+        </div>
+        <div class="role-tabs">
+            <button class="role-tab-btn active" onclick="switchRole('patient', this)">&#128100; For Patients</button>
+            <button class="role-tab-btn" onclick="switchRole('doctor', this)">&#9877; For Doctors</button>
+            <button class="role-tab-btn" onclick="switchRole('admin', this)">&#128187; For Admins</button>
+        </div>
+
+        <div id="role-patient" class="role-panel active">
+            <div class="role-features-grid">
+                <div class="role-feature-card">
+                    <div class="rfcard-icon" style="background:#eff6ff;color:#2563eb">&#128210;</div>
+                    <h4>Digital Passport</h4>
+                    <p>One secure ID for all your medical records across every hospital.</p>
+                </div>
+                <div class="role-feature-card">
+                    <div class="rfcard-icon" style="background:#f0fdf4;color:#16a34a">&#128197;</div>
+                    <h4>Online Booking</h4>
+                    <p>Book, reschedule, and cancel appointments from any device.</p>
+                </div>
+                <div class="role-feature-card">
+                    <div class="rfcard-icon" style="background:#f5f3ff;color:#7c3aed">&#128274;</div>
+                    <h4>Privacy Control</h4>
+                    <p>Grant or revoke hospital access at any time, with three levels of granularity.</p>
+                </div>
+                <div class="role-feature-card">
+                    <div class="rfcard-icon" style="background:#fff7ed;color:#ea580c">&#128203;</div>
+                    <h4>Access Audit Log</h4>
+                    <p>See every time a hospital or doctor has viewed your passport.</p>
+                </div>
+                <div class="role-feature-card">
+                    <div class="rfcard-icon" style="background:#fffbeb;color:#d97706">&#128276;</div>
+                    <h4>Instant Notifications</h4>
+                    <p>Get notified when appointments are confirmed, updated, or records are added.</p>
+                </div>
+                <div class="role-feature-card">
+                    <div class="rfcard-icon" style="background:#f0fdfa;color:#0d9488">&#128100;</div>
+                    <h4>Profile Management</h4>
+                    <p>Keep your personal details and contact information up to date.</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="role-doctor" class="role-panel">
+            <div class="role-features-grid">
+                <div class="role-feature-card">
+                    <div class="rfcard-icon" style="background:#f0fdf4;color:#16a34a">&#128197;</div>
+                    <h4>Daily Schedule</h4>
+                    <p>See today's appointments at a glance with patient details and reasons.</p>
+                </div>
+                <div class="role-feature-card">
+                    <div class="rfcard-icon" style="background:#eff6ff;color:#2563eb">&#128270;</div>
+                    <h4>Passport Lookup</h4>
+                    <p>Search any patient by Passport ID and instantly view their full history — with their permission.</p>
+                </div>
+                <div class="role-feature-card">
+                    <div class="rfcard-icon" style="background:#f5f3ff;color:#7c3aed">&#128203;</div>
+                    <h4>Add Medical Records</h4>
+                    <p>Create structured records — diagnoses, prescriptions, lab results — with optional encrypted details.</p>
+                </div>
+                <div class="role-feature-card">
+                    <div class="rfcard-icon" style="background:#fff7ed;color:#ea580c">&#9989;</div>
+                    <h4>Appointment Actions</h4>
+                    <p>Confirm, complete, or cancel appointments and leave notes for patients.</p>
+                </div>
+                <div class="role-feature-card">
+                    <div class="rfcard-icon" style="background:#fef2f2;color:#dc2626">&#128274;</div>
+                    <h4>Sensitive Record Flags</h4>
+                    <p>Mark records as sensitive so only patients who explicitly grant full access can share them.</p>
+                </div>
+                <div class="role-feature-card">
+                    <div class="rfcard-icon" style="background:#fffbeb;color:#d97706">&#128276;</div>
+                    <h4>Patient Notifications</h4>
+                    <p>Patients are automatically notified when you update their appointment or add a record.</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="role-admin" class="role-panel">
+            <div class="role-features-grid">
+                <div class="role-feature-card">
+                    <div class="rfcard-icon" style="background:#f0fdf4;color:#16a34a">&#127968;</div>
+                    <h4>Hospital Management</h4>
+                    <p>Add, edit, and manage all partner hospitals and their specialties.</p>
+                </div>
+                <div class="role-feature-card">
+                    <div class="rfcard-icon" style="background:#eff6ff;color:#2563eb">&#128100;</div>
+                    <h4>User Management</h4>
+                    <p>View all patients, doctors, and admins. Activate or deactivate accounts instantly.</p>
+                </div>
+                <div class="role-feature-card">
+                    <div class="rfcard-icon" style="background:#f5f3ff;color:#7c3aed">&#9877;</div>
+                    <h4>Doctor Accounts</h4>
+                    <p>Create doctor accounts and assign them to specific hospitals and specialties.</p>
+                </div>
+                <div class="role-feature-card">
+                    <div class="rfcard-icon" style="background:#fff7ed;color:#ea580c">&#128202;</div>
+                    <h4>System Dashboard</h4>
+                    <p>A live overview of patients, doctors, hospitals, appointments, records, and passport shares.</p>
+                </div>
+                <div class="role-feature-card">
+                    <div class="rfcard-icon" style="background:#fef2f2;color:#dc2626">&#128210;</div>
+                    <h4>Passport Oversight</h4>
+                    <p>See total active sharing permissions across the entire network at a glance.</p>
+                </div>
+                <div class="role-feature-card">
+                    <div class="rfcard-icon" style="background:#f0fdfa;color:#0d9488">&#128203;</div>
+                    <h4>Appointment Audit</h4>
+                    <p>Review all appointment activity across every hospital from one place.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ── ORIGINAL SMALL FEATURE GRID ──────────────────────────────── -->
+<section class="features features-mini">
+    <div class="container">
+        <div class="features-header">
+            <div class="section-badge">Under the hood</div>
+            <h2>Built on solid foundations</h2>
+        </div>
         <div class="features-grid">
             <div class="feature-card">
                 <div class="feature-icon blue">&#128197;</div>
                 <h3>Smart Booking</h3>
-                <p>Book appointments with any doctor at any partner hospital. See real-time availability and get instant confirmation.</p>
+                <p>Book appointments with any doctor at any partner hospital with real-time conflict checking.</p>
             </div>
             <div class="feature-card">
                 <div class="feature-icon green">&#128210;</div>
                 <h3>Patient Passport</h3>
-                <p>Your complete medical history in one secure digital passport. Share specific records with hospitals you choose.</p>
+                <p>Your complete medical history in one secure digital passport accessible anywhere.</p>
             </div>
             <div class="feature-card">
                 <div class="feature-icon purple">&#128274;</div>
-                <h3>AES Encryption</h3>
-                <p>All sensitive medical data is encrypted using AES-256 — military-grade security for your health information.</p>
+                <h3>AES-256 Encryption</h3>
+                <p>All sensitive medical data is encrypted at rest using military-grade AES-256.</p>
             </div>
             <div class="feature-card">
                 <div class="feature-icon orange">&#128100;</div>
                 <h3>You Are in Control</h3>
-                <p>Decide exactly which hospitals can see your records, what level of access they have, and revoke access anytime.</p>
+                <p>Decide exactly which hospitals can see your records and revoke access anytime.</p>
             </div>
             <div class="feature-card">
                 <div class="feature-icon red">&#128203;</div>
                 <h3>Full Audit Trail</h3>
-                <p>See a complete log of every time a hospital accesses your passport — full transparency at all times.</p>
+                <p>See a complete log of every time a hospital accesses your passport.</p>
             </div>
             <div class="feature-card">
                 <div class="feature-icon teal">&#127968;</div>
                 <h3>Multi-Hospital</h3>
-                <p>Works across multiple hospitals seamlessly. Doctors can look up your records using your unique Passport ID.</p>
+                <p>Works across multiple hospitals. Doctors look up records via your unique Passport ID.</p>
             </div>
         </div>
     </div>
@@ -143,5 +423,13 @@
 </footer>
 
 <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+<script>
+function switchRole(role, btn) {
+    document.querySelectorAll('.role-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.role-tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('role-' + role).classList.add('active');
+    btn.classList.add('active');
+}
+</script>
 </body>
 </html>
