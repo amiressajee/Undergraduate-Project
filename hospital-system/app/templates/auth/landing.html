@@ -1,6 +1,7 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" id="html-root">
 <head>
+<script>(function(){if(localStorage.getItem('theme')==='dark')document.getElementById('html-root').setAttribute('data-theme','dark');})();</script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>MediConnect - Hospital Booking & Patient Passport</title>
@@ -14,7 +15,8 @@
         <div class="brand-icon">&#9829;</div>
         <span>MediConnect</span>
     </div>
-    <div>
+    <div style="display:flex;align-items:center;gap:.75rem">
+        <button class="dark-toggle" id="darkToggle" onclick="toggleDark()" title="Toggle dark mode">🌙</button>
         <a href="{{ url_for('auth.login') }}" class="btn btn-outline">Login</a>
         <a href="{{ url_for('auth.register') }}" class="btn btn-primary">Register</a>
     </div>

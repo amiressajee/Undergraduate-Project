@@ -1,5 +1,24 @@
 // MediConnect - Main JavaScript
 
+// ---- DARK MODE ----
+function toggleDark() {
+    const html = document.getElementById('html-root');
+    const isDark = html.getAttribute('data-theme') === 'dark';
+    html.setAttribute('data-theme', isDark ? 'light' : 'dark');
+    localStorage.setItem('theme', isDark ? 'light' : 'dark');
+    updateToggleIcon();
+}
+
+function updateToggleIcon() {
+    const btn = document.getElementById('darkToggle');
+    if (!btn) return;
+    const isDark = document.getElementById('html-root').getAttribute('data-theme') === 'dark';
+    btn.textContent = isDark ? '☀️' : '🌙';
+    btn.title = isDark ? 'Switch to light mode' : 'Switch to dark mode';
+}
+
+document.addEventListener('DOMContentLoaded', updateToggleIcon);
+
 // Auto-dismiss flash messages after 5s
 document.addEventListener('DOMContentLoaded', function () {
     const alerts = document.querySelectorAll('.alert');

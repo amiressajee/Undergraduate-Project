@@ -1,6 +1,13 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" id="html-root">
 <head>
+<script>
+  // Apply saved theme before paint to avoid flash
+  (function(){
+    if(localStorage.getItem('theme')==='dark')
+      document.getElementById('html-root').setAttribute('data-theme','dark');
+  })();
+</script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{% block title %}MediConnect{% endblock %} - Hospital Booking System</title>
@@ -36,6 +43,7 @@
         {% endif %}
     </div>
     <div class="navbar-user">
+        <button class="dark-toggle" id="darkToggle" title="Toggle dark mode" onclick="toggleDark()"></button>
         <div class="user-avatar">{{ current_user.full_name[0].upper() }}</div>
         <span class="user-name">{{ current_user.full_name.split(' ')[0] }}</span>
         <a href="{{ url_for('auth.logout') }}" class="btn-logout">Logout</a>
